@@ -11,7 +11,7 @@ class AppConfig {
   static const bool clearCacheOnLaunch = false;
 
   /// App Name
-  static const String appTitle = 'Laxmi Enterprises ERP';
+  static const String appTitle = 'Laxmi Enterprises CRM';
 
   /// Corporate Brand Colors
   static const int primaryColorHex = 0xFF005BB5; // Sapphire Blue

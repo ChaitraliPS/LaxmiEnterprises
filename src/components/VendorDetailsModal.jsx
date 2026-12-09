@@ -26,7 +26,7 @@ export default function VendorDetailsModal({
     vendor.district && `Dist: ${vendor.district}`,
     vendor.state,
     vendor.pincode && `PIN: ${vendor.pincode}`
-  ].filter(Boolean).join(", ") || vendor.address || "Pune, Maharashtra";
+  ].filter(Boolean).join(", ") || vendor.address || "Aurangabad, Maharashtra";
 
   return (
     <div className="modal-backdrop" onClick={onClose}>

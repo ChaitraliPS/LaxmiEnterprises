@@ -744,7 +744,7 @@ export default function PurchaseModal({
                     <option value="0">0% (Exempt - Raw Milk / Farm Produce)</option>
                     <option value="5">5% (Animal Feed & Essential Agrochemicals)</option>
                     <option value="12">12% (Standard Agri Equipment)</option>
-                    <option value="18">18% (Industrial Hardware & Piping)</option>
+                    <option value="18">18% (General Supplies &amp; Services)</option>
                     <option value="28">28% (Luxury / Heavy Machinery)</option>
                   </select>
                 </div>

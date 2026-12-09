@@ -274,15 +274,14 @@ export function generateInvoicePDF(invoice, company = {}, clientExtra = {}) {
   currentY += boxH + 6;
 
   // 5. ITEMIZED PARTICULARS TABLE (via jspdf-autotable)
-  const categoryDesc = (invoice.category && !invoice.category.toLowerCase().includes("hardware") && !invoice.category.toLowerCase().includes("industrial")) ? invoice.category : "Animal Feed & Agro Supplies";
+  const categoryDesc = (invoice.category && !invoice.category.toLowerCase().includes("hardware") && !invoice.category.toLowerCase().includes("industrial")) ? invoice.category : "Animal Feed & Dairy Supplies";
   const hsnMap = {
-    "Hardware": "7318 (Industrial Fasteners & Screws)",
-    "Electrical": "8544 (Insulated Cables & Fittings)",
-    "Mechanical": "8481 (Taps, Cocks, Valves & Boiler Parts)",
-    "Piping & Conduit": "7307 (Tube or Pipe Fittings of Iron/Steel)",
-    "General": "8479 (Industrial Machinery & Equipment)"
+    "Animal Feed": "2309 (Cattle & Animal Feed)",
+    "Dairy": "0401 (Dairy & Milk Supplies)",
+    "Farmers": "1214 (Fodder, Silage & Farm Supplies)",
+    "General": "2309 (Animal Feed & Dairy Supplies)"
   };
-  const hsnCode = hsnMap[invoice.category] || "8481 / 7318";
+  const hsnCode = hsnMap[invoice.category] || "2309 / 0401";
 
   const tableBody = (invoice.items && Array.isArray(invoice.items) && invoice.items.length > 0)
     ? invoice.items.map((item, idx) => [
@@ -298,7 +297,7 @@ export function generateInvoicePDF(invoice, company = {}, clientExtra = {}) {
     : [
         [
           "1",
-          `${categoryDesc}\nCommercial industrial supplies lot as per order reference`,
+          `${categoryDesc}\nAnimal feed & dairy supplies lot as per order reference`,
           hsnCode,
           "1 Lot",
           `Rs. ${invoiceAmount.toLocaleString("en-IN")}`,
@@ -522,7 +521,7 @@ export function generateInvoicePDF(invoice, company = {}, clientExtra = {}) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(148, 163, 184);
-  doc.text("This is an electronically generated GST Tax Invoice from Laxmi Enterprises ERP Portal. No physical signature required.", margin, footerY);
+  doc.text("This is an electronically generated GST Tax Invoice from Laxmi Enterprises CRM Portal. No physical signature required.", margin, footerY);
   doc.text("Page 1 of 1", rightX, footerY, { align: "right" });
 
   // Bottom Sapphire Brand Accent Line
@@ -1042,7 +1041,7 @@ export function generatePurchaseInvoicePDF(purchase = {}, company = {}) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(148, 163, 184);
-  doc.text("This is an electronically generated Inward Purchase Voucher & Payment Receipt from Laxmi Enterprises ERP Portal.", margin, footerY);
+  doc.text("This is an electronically generated Inward Purchase Voucher & Payment Receipt from Laxmi Enterprises CRM Portal.", margin, footerY);
   doc.text("Page 1 of 1", rightX, footerY, { align: "right" });
 
   doc.setFillColor(5, 150, 105); // Emerald accent bottom
@@ -1679,7 +1678,7 @@ export function generateFinancialReportPDF({
   doc.setTextColor(71, 85, 105);
   doc.text("Certification & Auditor Declaration:", margin + 4, signBoxY + 5.5);
   doc.text(
-    "This financial performance report is automatically compiled from live GST invoices, vendor procurements, and operational expense ledgers recorded in Laxmi Enterprises ERP.",
+    "This financial performance report is automatically compiled from live GST invoices, vendor procurements, and operational expense ledgers recorded in Laxmi Enterprises CRM.",
     margin + 4,
     signBoxY + 10,
     { maxWidth: 110 }

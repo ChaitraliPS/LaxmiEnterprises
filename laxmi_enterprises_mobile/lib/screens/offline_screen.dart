@@ -40,7 +40,7 @@ class OfflineScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               const Text(
-                'Unable to reach Laxmi Enterprises ERP server. Please verify your internet or local server connection.',
+                'Unable to reach Laxmi Enterprises CRM server. Please verify your internet or local server connection.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,

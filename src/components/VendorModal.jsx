@@ -62,8 +62,8 @@ export default function VendorModal({
         pan: vendorToEdit.pan || "",
         village: vendorToEdit.village || "",
         taluka: vendorToEdit.taluka || "",
-        district: vendorToEdit.district || "Pune",
-        city: vendorToEdit.city || "Pune",
+        district: vendorToEdit.district || "Aurangabad",
+        city: vendorToEdit.city || "Aurangabad",
         state: vendorToEdit.state || "Maharashtra",
         pincode: vendorToEdit.pincode || "",
         address: vendorToEdit.address || "",
@@ -88,8 +88,8 @@ export default function VendorModal({
       pan: "",
       village: "",
       taluka: "",
-      district: "Pune",
-      city: "Pune",
+      district: "Aurangabad",
+      city: "Aurangabad",
       state: "Maharashtra",
       pincode: "",
       address: "",
@@ -119,8 +119,8 @@ export default function VendorModal({
         pan: vendorToEdit.pan || "",
         village: vendorToEdit.village || "",
         taluka: vendorToEdit.taluka || "",
-        district: vendorToEdit.district || "Pune",
-        city: vendorToEdit.city || "Pune",
+        district: vendorToEdit.district || "Aurangabad",
+        city: vendorToEdit.city || "Aurangabad",
         state: vendorToEdit.state || "Maharashtra",
         pincode: vendorToEdit.pincode || "",
         address: vendorToEdit.address || "",
@@ -438,7 +438,7 @@ export default function VendorModal({
                     className={`form-input ${errors.city ? "is-invalid" : ""}`}
                     value={form.city}
                     onChange={e => handleChange("city", e.target.value)}
-                    placeholder="e.g. Pune / Baramati"
+                    placeholder="e.g. Aurangabad / Chikalthana"
                     required
                   />
                   <FieldError error={errors.city} />
@@ -460,7 +460,7 @@ export default function VendorModal({
                     className="form-input"
                     value={form.district}
                     onChange={e => handleChange("district", e.target.value)}
-                    placeholder="e.g. Pune"
+                    placeholder="e.g. Aurangabad"
                   />
                 </div>
 

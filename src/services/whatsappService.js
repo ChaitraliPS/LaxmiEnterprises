@@ -10,7 +10,7 @@ export const WHATSAPP_TEMPLATES = [
     name: "1. Expo Stall Visit - Thank You & Welcome",
     category: "General",
     description: "Personalized thank you message for visiting the stall with village & discussion remarks.",
-    text: "Namaskar {{name}} ji! 🙏\n\nThank you for visiting the *Laxmi Enterprises* stall at *{{expoName}}*. It was wonderful connecting with you regarding your agribusiness requirements from *{{village}}*.\n\n📝 *Discussion Note:* {{remark}}\n\nPlease let us know if you need our latest product catalog and wholesale rate sheet. We are happy to assist!\n\nWarm regards,\n*Laxmi Enterprises - Agribusiness & Cattle Feed Supplies*\n📞 Contact: {{companyPhone}}\n📍 Pune, Maharashtra"
+    text: "Namaskar {{name}} ji! 🙏\n\nThank you for visiting the *Laxmi Enterprises* stall at *{{expoName}}*. It was wonderful connecting with you regarding your dairy & animal feed requirements from *{{village}}*.\n\n📝 *Discussion Note:* {{remark}}\n\nPlease let us know if you need our latest product catalog and wholesale rate sheet. We are happy to assist!\n\nWarm regards,\n*Laxmi Enterprises - Animal Feed, Farmer & Dairy Supplies*\n📞 Contact: {{companyPhone}}\n📍 Chikalthana, Aurangabad, Maharashtra"
   },
   {
     id: "feed_shop_offer",
@@ -163,7 +163,7 @@ export const PURCHASE_WHATSAPP_TEMPLATES = [
     id: "purchase_partial",
     name: "1. Day 1 Partial Payment & Advance Receipt",
     description: "Receipt notification with Day 1 advance paid, mode, and outstanding balance schedule.",
-    text: "Namaskar {{vendorName}} ji! 🙏\n\nThis is an official payment confirmation and receipt from *{{companyName}}* regarding inward procurement order *{{id}}*.\n\n📋 *Voucher Ref:* {{id}}\n📄 *Bill / Inv No:* {{billNumber}}\n📅 *Date:* {{date}}\n🌾 *Sector:* {{category}}\n📦 *Item:* {{itemDescription}}\n\n💰 *Total Inward Value:* ₹{{totalAmount}}\n✅ *Day 1 Paid Amount:* ₹{{paidAmount}} (Settlement: {{paymentMethod}})\n{{#if day1Ref}}📝 *UTR / Ref No:* {{day1Ref}}\n{{/if}}⚠️ *Outstanding Balance Due:* ₹{{balanceDue}}\n⏳ *Payment Due Date:* {{dueDate}}\n\n🏢 *Delivery Note:* {{remarks}}\n\nThank you for your valuable partnership. You can download the full PDF receipt on our portal.\n\nWarm regards,\n*{{companyName}} - Accounts & Procurement*\n📞 Contact: {{companyPhone}}\n📍 Pune, Maharashtra"
+    text: "Namaskar {{vendorName}} ji! 🙏\n\nThis is an official payment confirmation and receipt from *{{companyName}}* regarding inward procurement order *{{id}}*.\n\n📋 *Voucher Ref:* {{id}}\n📄 *Bill / Inv No:* {{billNumber}}\n📅 *Date:* {{date}}\n🌾 *Sector:* {{category}}\n📦 *Item:* {{itemDescription}}\n\n💰 *Total Inward Value:* ₹{{totalAmount}}\n✅ *Day 1 Paid Amount:* ₹{{paidAmount}} (Settlement: {{paymentMethod}})\n{{#if day1Ref}}📝 *UTR / Ref No:* {{day1Ref}}\n{{/if}}⚠️ *Outstanding Balance Due:* ₹{{balanceDue}}\n⏳ *Payment Due Date:* {{dueDate}}\n\n🏢 *Delivery Note:* {{remarks}}\n\nThank you for your valuable partnership. You can download the full PDF receipt on our portal.\n\nWarm regards,\n*{{companyName}} - Accounts & Procurement*\n📞 Contact: {{companyPhone}}\n📍 Chikalthana, Aurangabad, Maharashtra"
   },
   {
     id: "purchase_receipt",

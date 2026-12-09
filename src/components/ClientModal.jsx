@@ -332,7 +332,7 @@ export default function ClientModal({ isOpen, onClose, onSave, clientToEdit, nex
                   <label>District (जिल्हा)</label>
                   <input
                     className={`form-input ${errors.district ? "is-invalid" : ""}`}
-                    placeholder="e.g. Pune, Kolhapur, Satara, Sangli"
+                    placeholder="e.g. Aurangabad, Jalna, Ahmednagar, Pune"
                     value={form.district}
                     onChange={(e) => handleFieldChange("district", e.target.value)}
                   />

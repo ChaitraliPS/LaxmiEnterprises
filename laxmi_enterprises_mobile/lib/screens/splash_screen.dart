@@ -117,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               ),
               const SizedBox(height: 8),
               const Text(
-                'Enterprise Business & ERP Portal',
+                'Animal Feed, Farmer & Dairy CRM',
                 style: TextStyle(
                   color: Color(0xFF94A3B8),
                   fontSize: 13,

@@ -721,7 +721,7 @@ export default function InvoiceViewModal({
             </div>
 
             <div style={{ textAlign: "center", fontSize: 10, color: "#94a3b8", marginTop: 20, paddingTop: 10, borderTop: "1px solid #f1f5f9" }}>
-              Computer generated Tax Invoice issued by Laxmi Enterprises ERP Portal • Valid for Input Tax Credit (ITC)
+              Computer generated Tax Invoice issued by Laxmi Enterprises CRM Portal • Valid for Input Tax Credit (ITC)
             </div>
           </div>
         </div>

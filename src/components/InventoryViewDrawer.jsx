@@ -491,7 +491,7 @@ export default function InventoryViewDrawer({
                       {inventoryItem.location || "Warehouse A - General Bay"}
                     </h4>
                     <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
-                      Central Agribusiness Distribution Center • Pune Facility
+                      Central Animal Feed &amp; Dairy Distribution Center • Aurangabad Facility
                     </span>
                   </div>
                 </div>
@@ -649,8 +649,8 @@ export default function InventoryViewDrawer({
                 <div style={{ fontSize: "0.83rem", display: "flex", flexDirection: "column", gap: 6 }}>
                   <div>Category: <b>{linkedProduct.category || "General Supplies"}</b></div>
                   <div>Inventory Tracking Code: <b>{inventoryItem.id}</b></div>
-                  <div>Standard Packaging: <b>Industrial Units</b></div>
-                  <div>GST Harmonized Code (HSN): <b>8481.80.90</b></div>
+                  <div>Standard Packaging: <b>Bags / Units</b></div>
+                  <div>GST Harmonized Code (HSN): <b>2309.90.90</b></div>
                 </div>
               </div>
 

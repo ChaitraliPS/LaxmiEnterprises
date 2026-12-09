@@ -32,7 +32,7 @@ export default function ExpoLeadModal({
       remark: "",
       category: "Farmers", // "Animal Feed Shop" | "Dairy" | "Farmers" | "General"
       taluka: "",
-      district: "Pune",
+      district: "Aurangabad",
       expoName: defaultExpoName || "",
       date: todayLocal(),
       status: "New Lead", // "New Lead" | "Followed Up" | "Interested" | "Converted"
@@ -98,7 +98,7 @@ export default function ExpoLeadModal({
         mobile: form.mobile.trim(),
         remark: form.remark.trim(),
         taluka: form.taluka ? form.taluka.trim() : "",
-        district: form.district ? form.district.trim() : "Pune"
+        district: form.district ? form.district.trim() : "Aurangabad"
       });
       onClose();
     } catch (err) {
@@ -176,7 +176,7 @@ export default function ExpoLeadModal({
                     setForm({ ...form, expoName: e.target.value });
                     clearError("expoName");
                   }}
-                  placeholder="e.g. Kisan Agri Expo 2026 - Pune"
+                  placeholder="e.g. Kisan Agri Expo 2026 - Aurangabad"
                   required
                 />
                 <FieldError error={errors.expoName} />
@@ -301,7 +301,7 @@ export default function ExpoLeadModal({
                   className="form-input"
                   value={form.district}
                   onChange={(e) => setForm({ ...form, district: e.target.value })}
-                  placeholder="e.g. Pune / Kolhapur / Satara"
+                  placeholder="e.g. Aurangabad / Jalna / Ahmednagar"
                 />
               </div>
 

@@ -350,7 +350,7 @@ export default function RecordPaymentModal({
                 disabled={isSubmitting}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="e.g. Received via GPay or deposited at Pune branch"
+                placeholder="e.g. Received via GPay or deposited at Aurangabad branch"
                 style={{
                   width: "100%",
                   padding: "8px 10px",
