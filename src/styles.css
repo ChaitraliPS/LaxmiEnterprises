@@ -3427,6 +3427,47 @@ td b {
   padding: 32px 16px;
 }
 
+.login-public-footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+  padding: 18px 24px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.login-public-footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.login-public-footer-brand {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.login-public-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-public-footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.login-public-footer a:hover {
+  text-decoration: underline;
+}
+
 .login-card {
   width: 100%;
   max-width: 500px;

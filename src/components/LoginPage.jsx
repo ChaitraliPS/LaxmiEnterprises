@@ -299,6 +299,28 @@ export default function LoginPage({
           </div>
         </div>
       </div>
+
+      {/* Public Business Identity Footer for Visitors & Meta Domain Verification */}
+      <footer className="login-public-footer">
+        <div className="login-public-footer-inner">
+          <div>
+            <span className="login-public-footer-brand">LAXMI ENTERPRISES</span>
+            <span> — Agribusiness, Dairy &amp; Cattle Feed Supplies</span>
+            <div style={{ marginTop: 4 }}>
+              Zalta, Zalta Fata Main Road, Chikalthana, Chhatrapati Sambhajinagar - 431007, Maharashtra, India
+            </div>
+          </div>
+          <div className="login-public-footer-links">
+            <a href="tel:+919921063187">+91 99210 63187</a>
+            <span>•</span>
+            <a href="mailto:laxmigroup616@gmail.com">laxmigroup616@gmail.com</a>
+            <span>•</span>
+            <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">
+              Privacy Policy
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
