@@ -287,6 +287,16 @@ export default function LoginPage({
             <ShieldCheck size={14} style={{ color: "#10b981" }} />
             <span>256-Bit SSL • JWT & Bcrypt Protected • MySQL 8.0</span>
           </div>
+          <div style={{ marginTop: 10, textAlign: "center", fontSize: "0.76rem" }}>
+            <a
+              href="/privacy-policy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--text-muted)", textDecoration: "underline" }}
+            >
+              Privacy Policy &amp; Data Deletion
+            </a>
+          </div>
         </div>
       </div>
     </div>
