@@ -340,11 +340,11 @@ export default function App() {
       } catch (e) {}
     }
     return {
-      name: "Laxmi Enterprises",
-      tagline: "Industrial Supplies, Hardware, Agro Supplies & Trading Portal",
-      email: "laxmigroup616@gmail.com",
-      phone: "+91 99210 63187",
-      address: "Zalta, Zalta fata Main Road , Chikalthana, Chh. Shambhajnagar - 431007, Maharashtra, India",
+      name: "LAXMI ENTERPRISES",
+      tagline: "Animal Feed, Farmer & Dairy Supplies CRM Portal",
+      email: "renukakrushna616@gmail.com",
+      phone: "+91 96236 99423",
+      address: "Zalta, Chikalthana, Aurangabad, Maharashtra - 431007, India",
       gstin: "",
       pan: "",
       currency: "INR (₹)",

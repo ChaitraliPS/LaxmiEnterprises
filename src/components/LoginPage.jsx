@@ -108,7 +108,7 @@ export default function LoginPage({
       <header className="login-topbar">
         <div className="login-brand-pill">
           <img src="/logo.png" alt="Laxmi Enterprises" className="login-mini-logo" />
-          <span>LAXMI ENTERPRISES ERP</span>
+          <span>LAXMI ENTERPRISES CRM</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div
@@ -145,7 +145,7 @@ export default function LoginPage({
               LAXMI ENTERPRISES
             </h2>
             <p className="login-brand-subtitle">
-              Enterprise Supplies, Hardware & Agro Trading Portal
+              Animal Feed, Farmer &amp; Dairy Supplies CRM Portal
             </p>
           </div>
 
@@ -264,7 +264,7 @@ export default function LoginPage({
                 marginTop: 6
               }}
             >
-              <span>{isLoading ? "Authenticating..." : mode === "signin" ? "Sign In to ERP Portal" : "Create Admin Account"}</span>
+              <span>{isLoading ? "Authenticating..." : mode === "signin" ? "Sign In to CRM Portal" : "Create Admin Account"}</span>
               <ArrowRight size={16} />
             </button>
           </form>
@@ -305,15 +305,16 @@ export default function LoginPage({
         <div className="login-public-footer-inner">
           <div>
             <span className="login-public-footer-brand">LAXMI ENTERPRISES</span>
-            <span> — Agribusiness, Dairy &amp; Cattle Feed Supplies</span>
+            <span> — Animal Feed, Farmer &amp; Dairy Supplies CRM</span>
+            <span style={{ marginLeft: 8, opacity: 0.85 }}>(Udyam Reg: UDYAM-MH-04-0130593)</span>
             <div style={{ marginTop: 4 }}>
-              Zalta, Zalta Fata Main Road, Chikalthana, Chhatrapati Sambhajinagar - 431007, Maharashtra, India
+              Zalta, Chikalthana, Aurangabad, Maharashtra - 431007, India
             </div>
           </div>
           <div className="login-public-footer-links">
-            <a href="tel:+919921063187">+91 99210 63187</a>
+            <a href="tel:+919623699423">+91 96236 99423</a>
             <span>•</span>
-            <a href="mailto:laxmigroup616@gmail.com">laxmigroup616@gmail.com</a>
+            <a href="mailto:renukakrushna616@gmail.com">renukakrushna616@gmail.com</a>
             <span>•</span>
             <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">
               Privacy Policy
