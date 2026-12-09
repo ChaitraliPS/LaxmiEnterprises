@@ -8,6 +8,8 @@ import {
   getBroadcastConfig,
   sendBroadcast,
   uploadMedia,
+  verifyWebhook,
+  receiveWebhook,
 } from "../controllers/expoController.js";
 import { ApiError } from "../utils/apiError.js";
 
@@ -34,6 +36,8 @@ const handleUpload = (req, res, next) =>
 
 router.get("/", getLeads);
 router.post("/", createLead);
+router.get("/webhook", verifyWebhook);
+router.post("/webhook", receiveWebhook);
 router.get("/broadcast/config", getBroadcastConfig);
 router.post("/broadcast/send", sendBroadcast);
 router.post("/broadcast", markWhatsAppBroadcast);

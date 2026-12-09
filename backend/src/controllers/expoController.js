@@ -4,6 +4,8 @@ import cloudinary, { isCloudinaryConfigured } from "../config/cloudinary.js";
 import { WHATSAPP_CLOUD_TEMPLATES } from "../config/whatsappTemplates.js";
 import {
   isWhatsAppCloudConfigured,
+  isWebhookSignatureValid,
+  safeTokenEqual,
   sendTemplateMessage,
   toWhatsAppNumber,
 } from "../services/whatsappCloudService.js";
@@ -248,4 +250,97 @@ export const uploadMedia = asyncHandler(async (req, res) => {
   });
 
   return ApiResponse.created(res, { url: result.secure_url }, "Image uploaded");
+});
+
+const STATUS_RANK = { failed: 0, sent: 1, delivered: 2, read: 3 };
+const OPT_OUT_WORDS = new Set(["STOP", "UNSUBSCRIBE", "OPT OUT", "OPTOUT", "CANCEL"]);
+
+const toIsoTimestamp = (unixSeconds) => {
+  const n = Number(unixSeconds);
+  return Number.isFinite(n) && n > 0 ? new Date(n * 1000).toISOString() : new Date().toISOString();
+};
+
+const applyStatusUpdate = async (statusItem) => {
+  const nextStatus = statusItem?.status;
+  if (!nextStatus || !(nextStatus in STATUS_RANK)) return;
+
+  const mobile = cleanMobile(statusItem.recipient_id);
+  const candidates = mobile ? await ExpoLead.findAll({ where: { contact: mobile }, order: [["updatedAt", "DESC"]] }) : [];
+  const lead = candidates.find((l) => l.extraData?.whatsappMessageId === statusItem.id) || candidates[0];
+  if (!lead) return;
+
+  const extra = lead.extraData || {};
+  const currentRank = STATUS_RANK[extra.whatsappStatus] ?? -1;
+  if (nextStatus !== "failed" && STATUS_RANK[nextStatus] < currentRank) return;
+
+  const errObj = statusItem.errors?.[0];
+  await lead.update({
+    extraData: {
+      ...extra,
+      whatsappStatus: nextStatus,
+      whatsappStatusUpdatedAt: toIsoTimestamp(statusItem.timestamp),
+      ...(statusItem.id && !extra.whatsappMessageId ? { whatsappMessageId: statusItem.id } : {}),
+      whatsappError: nextStatus === "failed"
+        ? String(errObj?.message || errObj?.title || "Delivery failed").slice(0, 300)
+        : null,
+    },
+  });
+};
+
+const applyInboundMessage = async (msg) => {
+  const mobile = cleanMobile(msg?.from);
+  if (!mobile) return;
+
+  const body = String(msg?.text?.body || msg?.button?.text || msg?.button?.payload || "").trim().toUpperCase();
+  if (!OPT_OUT_WORDS.has(body)) return;
+
+  const leads = await ExpoLead.findAll({ where: { contact: mobile } });
+  const now = toIsoTimestamp(msg.timestamp);
+  for (const lead of leads) {
+    await lead.update({
+      extraData: {
+        ...(lead.extraData || {}),
+        whatsappConsent: false,
+        whatsappOptOutAt: now,
+      },
+    });
+  }
+};
+
+/** Meta WhatsApp webhook verification handshake (GET /api/v1/expo/webhook) */
+export const verifyWebhook = (req, res) => {
+  const expectedToken = process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN;
+  if (!expectedToken) return res.sendStatus(500);
+
+  const mode = req.query["hub.mode"];
+  const token = req.query["hub.verify_token"];
+  const challenge = req.query["hub.challenge"];
+
+  if (mode === "subscribe" && safeTokenEqual(token, expectedToken)) {
+    return res.status(200).type("text/plain").send(String(challenge || ""));
+  }
+  return res.sendStatus(403);
+};
+
+/** Meta WhatsApp webhook event receiver for delivery receipts & STOP opt-outs */
+export const receiveWebhook = asyncHandler(async (req, res) => {
+  if (!isWebhookSignatureValid(req.rawBody, req.headers["x-hub-signature-256"])) {
+    return res.sendStatus(403);
+  }
+
+  const entries = Array.isArray(req.body?.entry) ? req.body.entry : [];
+  for (const entry of entries) {
+    const changes = Array.isArray(entry?.changes) ? entry.changes : [];
+    for (const change of changes) {
+      const val = change?.value || {};
+      for (const statusItem of Array.isArray(val.statuses) ? val.statuses : []) {
+        await applyStatusUpdate(statusItem);
+      }
+      for (const msg of Array.isArray(val.messages) ? val.messages : []) {
+        await applyInboundMessage(msg);
+      }
+    }
+  }
+
+  return res.status(200).json({ received: true });
 });

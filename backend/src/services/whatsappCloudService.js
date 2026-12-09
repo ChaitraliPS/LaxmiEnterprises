@@ -1,7 +1,24 @@
+import crypto from "crypto";
+
 const API_VERSION = () => process.env.WHATSAPP_API_VERSION || "v23.0";
 
 export const isWhatsAppCloudConfigured = () =>
   !!(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID);
+
+export const safeTokenEqual = (a = "", b = "") => {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  return bufA.length > 0 && bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
+};
+
+/** Verifies Meta X-Hub-Signature-256 header when WHATSAPP_APP_SECRET is configured. */
+export const isWebhookSignatureValid = (rawBody, signatureHeader) => {
+  const secret = process.env.WHATSAPP_APP_SECRET;
+  if (!secret) return true;
+  if (!rawBody || !signatureHeader || !String(signatureHeader).startsWith("sha256=")) return false;
+  const expected = "sha256=" + crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+  return safeTokenEqual(signatureHeader, expected);
+};
 
 // Indian mobile -> 91XXXXXXXXXX (empty string if invalid)
 export const toWhatsAppNumber = (mobile) => {
